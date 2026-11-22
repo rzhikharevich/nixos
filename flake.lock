@@ -1547,11 +1547,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795308977,
-        "narHash": "sha256-jrhDoe34wUFa/kCRcz3X0IpATsCzkOe43I54j84YVLo=",
+        "lastModified": 1795376694,
+        "narHash": "sha256-BU8oQMFmhKWq1QogHEj+yPsyVo6C+bRdLmVO2fgPXg4=",
         "ref": "refs/heads/main",
-        "rev": "c18e508d53959d2ef437f4cf633284e2db55cc76",
-        "revCount": 15,
+        "rev": "5fe2ab7b7bc964b1faf89492818d05805a69991b",
+        "revCount": 16,
         "type": "git",
         "url": "ssh://git@github.com/rzhikharevich/nixos-private"
       },
