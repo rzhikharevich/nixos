@@ -79,7 +79,7 @@
     };
     nixos-apple-silicon.url = "github:nix-community/nixos-apple-silicon";
     foundryvtt = {
-      url = "github:rzhikharevich/nix-foundryvtt";
+      url = "github:nix-foundryvtt/nix-foundryvtt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hauntedcupofdotfiles = {

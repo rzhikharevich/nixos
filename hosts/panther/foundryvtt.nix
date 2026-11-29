@@ -1,4 +1,10 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 let
   app = config.rzhikharevich.microvmSandboxes.fvtt;
 
@@ -14,12 +20,16 @@ in
   };
   users.groups.foundryvtt = { inherit gid; };
 
+  systemd.services."microvm-virtiofsd@fvtt".serviceConfig.ExecStartPre = lib.mkBefore [
+    "+${pkgs.coreutils}/bin/chown foundryvtt:foundryvtt ${app.dataDir}"
+    "+${pkgs.coreutils}/bin/chmod 0750 ${app.dataDir}"
+  ];
+
   rzhikharevich.microvmSandboxes.fvtt = {
     service = "foundryvtt";
     allowInternet = true;
     port = 30000;
     dataDir = "/ark/fvtt";
-    dataDirRequires = [ "ark-permissions.service" ];
 
     guestConfig = { pkgs, ... }: {
       imports = [ inputs.foundryvtt.nixosModules.foundryvtt ];
@@ -53,7 +63,7 @@ in
         enable = true;
         package = (pkgs.callPackage "${inputs.foundryvtt}/pkgs/foundryvtt" { }).overrideAttrs {
           majorVersion = "14";
-          build = "365";
+          build = "370";
         };
         hostName = "fvtt.rzhikharevi.ch";
         minifyStaticFiles = true;

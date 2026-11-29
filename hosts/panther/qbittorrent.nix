@@ -1,7 +1,17 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   downloadDir = "/ark/downloads";
+  mediaDir = "${downloadDir}/media";
+  downloadDirs = [
+    downloadDir
+    mediaDir
+  ];
   inherit (config.services.qbittorrent) group torrentingPort user;
   webuiPort = toString config.services.qbittorrent.webuiPort;
 in
@@ -11,7 +21,7 @@ in
     enable = true;
     configFile = config.sops.templates."qBittorrent.conf".path;
     torrentingPort = 15057;
-    webuiPort = 30001;
+    webuiPort = 30002;
   };
 
   sops.secrets.qbittorrent-webui-password-pbkdf2 = { };
@@ -36,16 +46,14 @@ in
   };
 
   systemd.services.qbittorrent = {
-    requires = [
-      "ark-permissions.service"
-    ];
-    after = [
-      "ark-permissions.service"
-    ];
     unitConfig = {
-      RequiresMountsFor = downloadDir;
-      AssertPathIsMountPoint = downloadDir;
+      RequiresMountsFor = downloadDirs;
+      AssertPathIsMountPoint = downloadDirs;
     };
+    serviceConfig.ExecStartPre = lib.mkBefore [
+      "+${pkgs.coreutils}/bin/chown ${user}:${group} ${downloadDir} ${mediaDir}"
+      "+${pkgs.coreutils}/bin/chmod 0750 ${downloadDir} ${mediaDir}"
+    ];
   };
 
   networking.firewall = {

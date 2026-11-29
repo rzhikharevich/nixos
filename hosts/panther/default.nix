@@ -16,6 +16,7 @@ in
     ./ark.nix
     ./foundryvtt.nix
     ./immich.nix
+    ./jellyfin.nix
     ./monitoring.nix
     ./nginx.nix
     ./qbittorrent.nix

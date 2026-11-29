@@ -551,15 +551,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1784944077,
-        "narHash": "sha256-znwEFvUsGMsclpoS2jm8d0cZKBo2jSXPMi8QEB/zWwo=",
-        "owner": "rzhikharevich",
+        "lastModified": 1794172055,
+        "narHash": "sha256-B3jjBr6nPjyiiQpVjQN0opU9XH8HMEG39obNFlsuFG0=",
+        "owner": "nix-foundryvtt",
         "repo": "nix-foundryvtt",
-        "rev": "c2a83f2569f24a8a0cf31a6afad6091c9c6ff20b",
+        "rev": "f20f57bb17e9b98e54cffa1f63f1dacc018d5eda",
         "type": "github"
       },
       "original": {
-        "owner": "rzhikharevich",
+        "owner": "nix-foundryvtt",
         "repo": "nix-foundryvtt",
         "type": "github"
       }

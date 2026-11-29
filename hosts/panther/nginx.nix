@@ -3,6 +3,7 @@
 let
   tailscaleAddress = "100.83.29.93";
   grafana = config.services.grafana.settings.server;
+  jellyfinHost = "jf.unholy.systems";
   qbittorrentHost = "t.unholy.systems";
 in
 
@@ -45,6 +46,12 @@ in
       };
       "im.unholy.systems" = {
         domain = "im.unholy.systems";
+        dnsProvider = "porkbun";
+        environmentFile = config.sops.secrets.porkbun-env.path;
+        webroot = null;
+      };
+      ${jellyfinHost} = {
+        domain = jellyfinHost;
         dnsProvider = "porkbun";
         environmentFile = config.sops.secrets.porkbun-env.path;
         webroot = null;
@@ -93,6 +100,18 @@ in
         locations."/" = {
           proxyPass = "http://localhost:${toString config.services.immich.port}";
           proxyWebsockets = true;
+        };
+      };
+      ${jellyfinHost} = {
+        listenAddresses = [ tailscaleAddress ];
+        enableACME = true;
+        forceSSL = true;
+        # Jellyfin can include API keys in request URLs.
+        extraConfig = "access_log off;";
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:8096";
+          proxyWebsockets = true;
+          extraConfig = "proxy_buffering off;";
         };
       };
       ${grafana.domain} = {

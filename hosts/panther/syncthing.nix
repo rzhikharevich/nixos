@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   sops.secrets.syncthing-gui = {
@@ -32,12 +37,14 @@
   };
 
   systemd.services.syncthing = {
-    requires = [ "ark-permissions.service" ];
-    after = [ "ark-permissions.service" ];
     unitConfig = {
       RequiresMountsFor = config.services.syncthing.dataDir;
       AssertPathIsMountPoint = config.services.syncthing.dataDir;
     };
+    serviceConfig.ExecStartPre = lib.mkBefore [
+      "+${pkgs.coreutils}/bin/chown ${config.services.syncthing.user}:${config.services.syncthing.group} ${config.services.syncthing.dataDir}"
+      "+${pkgs.coreutils}/bin/chmod 0750 ${config.services.syncthing.dataDir}"
+    ];
   };
 
   networking.firewall.interfaces."tailscale0" = {

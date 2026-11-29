@@ -15,7 +15,6 @@ let
   arkMountDatasets = lib.filterAttrs (
     _: value: (value.properties.canmount or "on") != "off"
   ) arkDatasets;
-  arkMountPoints = lib.mapAttrsToList (dataset: _: "/" + dataset) arkMountDatasets;
   arkZfsSpec = (pkgs.formats.json { }).generate "disko-zfs-ark-spec.json" (
     config.disko.zfs.settings
     // {
@@ -66,6 +65,13 @@ in
         canmount = "noauto";
         recordsize = "1M";
       };
+      "ark/jellyfin".properties = {
+        canmount = "noauto";
+      };
+      "ark/movies".properties = {
+        canmount = "noauto";
+        recordsize = "1M";
+      };
       "ark/postgres".properties = {
         canmount = "noauto";
         recordsize = "32K";
@@ -94,29 +100,14 @@ in
     }
   ) arkMountDatasets;
 
-  systemd.services.ark-permissions = {
-    description = "Set ownership and permissions for ark datasets";
-    unitConfig = {
-      RequiresMountsFor = arkMountPoints;
-      AssertPathIsMountPoint = arkMountPoints;
-    };
-    serviceConfig.Type = "oneshot";
-    path = [ pkgs.coreutils ];
-    script = ''
-      chown ${config.services.qbittorrent.user}:${config.services.qbittorrent.group} /ark/downloads
-      chmod 0750 /ark/downloads
-      chown ${config.services.qbittorrent.user}:${config.services.qbittorrent.group} /ark/downloads
-      chmod 0750 /ark/downloads/media
-      chown foundryvtt:foundryvtt /ark/fvtt
-      chmod 0750 /ark/fvtt
-      chown immich:immich /ark/immich
-      chmod 0700 /ark/immich
-      chown postgres:postgres /ark/postgres
-      chmod 0700 /ark/postgres
-      chown syncthing:syncthing /ark/syncthing
-      chmod 0700 /ark/syncthing
-    '';
-  };
+  # ark datasets use nofail and mount after systemd-tmpfiles-setup; avoid
+  # creating directories on the root filesystem beneath unmounted mountpoints.
+  systemd.services.systemd-tmpfiles-setup.serviceConfig.ExecStart = [
+    ""
+    "systemd-tmpfiles --create --remove --boot --exclude-prefix=/dev --exclude-prefix=/ark"
+  ];
+  systemd.services.systemd-tmpfiles-resetup.serviceConfig.ExecStart =
+    lib.mkForce "systemd-tmpfiles --create --remove --exclude-prefix=/dev --exclude-prefix=/ark";
 
   systemd.services.zfs-import-ark = {
     requires = [ "sops-install-secrets.service" ];

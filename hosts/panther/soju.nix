@@ -26,6 +26,7 @@ in
     hostName = domain;
     tlsCertificate = "${certPath}/fullchain.pem";
     tlsCertificateKey = "${certPath}/key.pem";
+    messageStoreDriver = "db";
   };
 
   systemd.services.soju.serviceConfig = {
@@ -34,4 +35,6 @@ in
     Group = "soju";
     ReadOnlyPaths = certPath;
   };
+
+  networking.firewall.allowedTCPPorts = [ 6697 ];
 }

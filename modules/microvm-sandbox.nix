@@ -50,11 +50,6 @@ in
               default = null;
               description = "Optional host mount point to share with the guest at the same path using virtiofs.";
             };
-            dataDirRequires = mkOption {
-              type = types.listOf types.str;
-              default = [ ];
-              description = "Host units that must run before virtiofsd can export the data mount.";
-            };
             socketGroup = mkOption {
               type = types.str;
               default = config.services.nginx.group;
@@ -206,8 +201,6 @@ in
             };
           };
           "microvm-virtiofsd@${name}" = lib.mkIf (app.dataDir != null) {
-            requires = app.dataDirRequires;
-            after = app.dataDirRequires;
             unitConfig = requireMount app.dataDir;
           };
         }
