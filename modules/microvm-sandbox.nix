@@ -74,6 +74,7 @@ in
         imports = [ app.guestConfig ];
         microvm = {
           hypervisor = "cloud-hypervisor";
+          balloon = true;
           socket = "control.socket";
           interfaces = [
             {
@@ -102,6 +103,7 @@ in
             mountPoint = app.dataDir;
           };
         };
+        boot.kernelParams = [ "damon_reclaim.enabled=Y" ];
         fileSystems."/nix/store".options = [ "ro" ];
         networking.useDHCP = false;
         networking.firewall.allowedTCPPorts = [ app.port ];

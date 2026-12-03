@@ -37,7 +37,6 @@ in
       microvm = {
         vcpu = 2;
         mem = 4096;
-        balloon = true;
         vsock = {
           cid = 42;
           ssh.enable = true;
