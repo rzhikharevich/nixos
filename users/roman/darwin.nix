@@ -42,6 +42,8 @@
       };
     };
 
+    home.packages = with pkgs; [ jellyfin-desktop ];
+
     services.revisor = {
       enable = true;
       units = {
