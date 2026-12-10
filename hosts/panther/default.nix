@@ -17,8 +17,10 @@ in
     ./foundryvtt.nix
     ./immich.nix
     ./jellyfin.nix
+    ./miniflux.nix
     ./monitoring.nix
     ./nginx.nix
+    ./postgresql.nix
     ./qbittorrent.nix
     ./syncthing.nix
     ./rustic.nix

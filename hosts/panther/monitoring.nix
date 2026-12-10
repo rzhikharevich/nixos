@@ -8,6 +8,7 @@
 let
   grafanaHost = "grafana.unholy.systems";
   exporters = config.services.prometheus.exporters;
+  miniflux = config.services.miniflux.config;
   victoriaMetrics = config.services.victoriametrics;
 
   scrapeJob = name: target: interval: {
@@ -75,6 +76,7 @@ in
         (exporterJob "node" "30s")
         (exporterJob "zfs" "60s")
         (exporterJob "smartctl" "5m")
+        (scrapeJob "miniflux" miniflux.LISTEN_ADDR "60s")
         (scrapeJob "victoriametrics" victoriaMetrics.listenAddress "30s")
       ];
     };

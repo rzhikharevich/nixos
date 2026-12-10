@@ -1,8 +1,10 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
   tailscaleAddress = "100.83.29.93";
   grafana = config.services.grafana.settings.server;
+  miniflux = config.services.miniflux.config;
+  minifluxHost = lib.removePrefix "https://" miniflux.BASE_URL;
   jellyfinHost = "jf.unholy.systems";
   qbittorrentHost = "t.unholy.systems";
 in
@@ -30,7 +32,10 @@ in
 
   security.acme = {
     acceptTerms = true;
-    defaults.email = "rzhikharevich@gmail.com";
+    defaults = {
+      email = "rzhikharevich@gmail.com";
+      keyType = "ec384";
+    };
     certs = {
       "fvtt.rzhikharevi.ch" = {
         domain = "fvtt.rzhikharevi.ch";
@@ -58,6 +63,12 @@ in
       };
       ${grafana.domain} = {
         domain = grafana.domain;
+        dnsProvider = "porkbun";
+        environmentFile = config.sops.secrets.porkbun-env.path;
+        webroot = null;
+      };
+      ${minifluxHost} = {
+        domain = minifluxHost;
         dnsProvider = "porkbun";
         environmentFile = config.sops.secrets.porkbun-env.path;
         webroot = null;
@@ -121,6 +132,17 @@ in
         locations."/" = {
           proxyPass = "http://${grafana.http_addr}:${toString grafana.http_port}";
           proxyWebsockets = true;
+        };
+      };
+      ${minifluxHost} = {
+        listenAddresses = [ tailscaleAddress ];
+        enableACME = true;
+        forceSSL = true;
+        locations = {
+          "/" = {
+            proxyPass = "http://${miniflux.LISTEN_ADDR}";
+          };
+          "= /metrics".return = "404";
         };
       };
     };
