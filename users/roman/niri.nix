@@ -150,6 +150,8 @@ in
 
     layout = {
       always-center-single-column = true;
+      default-column-width = { }; # Let applications choose their initial width.
+      border.enable = false;
 
       tab-indicator = {
         place-within-column = true;
