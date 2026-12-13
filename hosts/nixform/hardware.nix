@@ -53,6 +53,12 @@
 
   services.upower.noPollBatteries = true;
 
+  # suspend-then-hibernate only wakes up to estimate battery drain (and hibernate before it runs
+  # out) when the battery has no ACPI _BTP alarm; otherwise it relies on the firmware to wake the
+  # system at low charge, which this one doesn't do from s2idle. The kernel re-arms the alarm on
+  # every resume, so clear it before each sleep.
+  powerManagement.powerDownCommands = "echo 0 > /sys/class/power_supply/BATT/alarm";
+
   # Reportedly, suspending fingerprint readers (i.e. 27c6:6092 in this case) might cause issues.
   # Additionally, don't suspend input devices for obvious reasons.
   services.udev.extraRules = ''

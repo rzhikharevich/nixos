@@ -56,6 +56,9 @@
   };
   hardware.graphics.extraPackages = [ pkgs.nvidia-vaapi-driver ];
 
+  # Hibernation is unreliable with the NVIDIA driver.
+  systemd.sleep.settings.Sleep.AllowHibernation = false;
+
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="pci", ATTR{class}=="0x0c0330", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
     ACTION=="add", SUBSYSTEM=="usb", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"

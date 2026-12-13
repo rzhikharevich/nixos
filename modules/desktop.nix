@@ -78,6 +78,10 @@
     criticalPowerAction = "Hibernate";
   };
 
+  # "sleep" picks the first supported entry of logind's SleepOperation=, which defaults to
+  # suspend-then-hibernate, then suspend.
+  services.logind.settings.Login.HandleLidSwitch = "sleep";
+
   services.power-profiles-daemon.enable = true;
   services.fwupd.enable = true;
 
