@@ -36,8 +36,15 @@ in
   programs.waybar = {
     enable = true;
     package = pkgs.waybar.overrideAttrs (oldAttrs: {
-      # Backport https://github.com/Alexays/Waybar/pull/5501 to Waybar 0.16.0.
       patches = (oldAttrs.patches or [ ]) ++ [
+        # Backport https://github.com/Alexays/Waybar/pull/5518 to Waybar 0.16.0.
+        # Building locally because of the patch below runs a SleeperThread test
+        # that times out when the builder is busy.
+        (pkgs.fetchpatch {
+          url = "https://github.com/Alexays/Waybar/commit/7edd207e443916aa99a89446e201c4eeddae3a54.patch";
+          hash = "sha256-vV4KedllJexej62CE0wzB6+lmwQWpsgM8/DeyMZ5X7k=";
+        })
+        # Backport https://github.com/Alexays/Waybar/pull/5501 to Waybar 0.16.0.
         (builtins.toFile "waybar-center-niri-workspaces.patch" ''
           --- a/src/modules/niri/workspace.cpp
           +++ b/src/modules/niri/workspace.cpp
