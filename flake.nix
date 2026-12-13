@@ -167,7 +167,7 @@
         ./darwin.nix
         ./modules/kanata-darwin.nix
         home-manager.darwinModules.default
-        virby.darwinModules.default
+        # virby.darwinModules.default
       ];
 
       mkHost =

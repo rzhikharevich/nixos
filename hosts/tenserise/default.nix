@@ -5,10 +5,10 @@
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 
-  services.virby = {
-    cores = 12;
-    memory = 32768;
-  };
+  # services.virby = {
+  #   cores = 12;
+  #   memory = 32768;
+  # };
 
   homebrew = {
     taps = [
