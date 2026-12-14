@@ -57,6 +57,8 @@ let
 
   rusticEnvironment = {
     RUSTIC_PROFILE_SUBSTITUTE_ENV = "true";
+    # Rustic initializes a TLS-capable HTTP client even for OpenDAL's SFTP backend.
+    SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt";
     # The openssh crate creates its control sockets under XDG_STATE_HOME.
     XDG_STATE_HOME = "/tmp/rustic";
   };
@@ -82,6 +84,7 @@ let
       # The empty root has no /var/run -> /run symlink for glibc's socket path.
       "/run/nscd/socket:/var/run/nscd/socket"
       "/etc/ssh/ssh_known_hosts"
+      rusticEnvironment.SSL_CERT_FILE
     ];
     MountAPIVFS = true;
     PrivateDevices = true;
