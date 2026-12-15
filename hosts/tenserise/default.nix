@@ -27,7 +27,7 @@
   };
 
   users.users.roman.openssh.authorizedKeys.keys = [
-    "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBwxpC2XM9Ialnbm51C5UCIW2ih9+tTBzkjWUc2Fv9ORFw4XCeTLSwHLQt+hLD5fm8E5lnF9QxV1Jt8/851jIyk= ShellFish@iPhone-Enclave-03022026"
+    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBM70N9tkPP9ky1GEebTYK0SlIJ9AX6H+7Ha3YDrdXUHivWeNNn8mJBDAnASWfKdLi89hJ8SbiBzZc3oSDe7UXPVrK6gPwB86mbHtQR7vuU0HqPKywbcqenw3p4pn8IqCmA== ShellFish@iPhone-13122026"
   ];
 
   system.stateVersion = 6;

@@ -35,12 +35,10 @@ in
   config = lib.mkMerge [
     {
       rzhikharevich.sshPubKeys = [
-        "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBIbfIla3NlPdru/+T7qvipOiI3ZcGBhrI6dWhZn6YFnnBuVfbeqoe7k/DAgqTQb9MLlRNIwXJHb/90cU/+7xXV8= sec-one@secretive"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDgxhKulUZwvKQ8HvCHDEiGLX29UzUdr+Lor55EdcKzE roman@nixform"
-        "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBwxpC2XM9Ialnbm51C5UCIW2ih9+tTBzkjWUc2Fv9ORFw4XCeTLSwHLQt+hLD5fm8E5lnF9QxV1Jt8/851jIyk= ShellFish@iPhone-Enclave"
-        "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLZO8MGZlwy/qapHY8/BcqImx8H/INpnUiY8mIRPu6g5T8BC6NMUbWToyM3P4Jz4hHMaXKEUlZK6qewrWrEcDPA= roman@tenserise"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF2fP9JIo11WvBE8F0KKB3l8W/PU/54iPcH2liX0dAle root@tenserise"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEKX3/69CRZsWETBR+i81z3gu0OzDN7jGBfU87efRYr1 roman@lagrange"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBEXVMgURaqqrHgeN/8oWRl5Z+Ldtw9j4N0H0xgO20u9pnP8nDOtSnYToweLutwTEQu+vouTAhCYxAPg1H0OqCUYGR61++ikq3D5WNJPukMIL6l0cKcd10dbD5OdMT02c6Q== roman@lagrange"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBC/4soZUATUECLiBfE+2NvuRc7UsZCeKgxoPj6KtleM0aIGbFkQrkMTEJDsXjzeL/KDGmkMWRUvYa9EnP+Py+k8r8bF0mx7xM7UPaf8oRpZyS2akaBJ+qsFEb0pEQ9MwdQ== roman@nixform"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBM70N9tkPP9ky1GEebTYK0SlIJ9AX6H+7Ha3YDrdXUHivWeNNn8mJBDAnASWfKdLi89hJ8SbiBzZc3oSDe7UXPVrK6gPwB86mbHtQR7vuU0HqPKywbcqenw3p4pn8IqCmA== ShellFish@iPhone-13122026"
+        "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBBLt+yuIkWBavMqLmdFicHVZdxJgzq43Zc0NaGa75qMhtrij6l4f737dm94UZ4JFK91a8RlccB3J2PhhAEm0orJIPRoT6DzPm/mpvIFNe6yIRnq0QAgNJA7DjoGT9VwmaQ== roman@tenserise"
       ];
 
       nix.settings = {
