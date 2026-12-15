@@ -51,6 +51,7 @@ in
         settings = {
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
+          KexAlgorithms = config.services.openssh.settings.KexAlgorithms;
         };
       };
       systemd.services.foundryvtt.serviceConfig = {

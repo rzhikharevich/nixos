@@ -97,6 +97,12 @@ in
           PasswordAuthentication = false;
           KbdInteractiveAuthentication = false;
           AcceptEnv = [ "RZ_CLIENT_PLATFORM" ];
+          KexAlgorithms = [
+            "mlkem768x25519-sha256"
+            "mlkem768nistp256-sha256"
+            "sntrup761x25519-sha512"
+            "sntrup761x25519-sha512@openssh.com"
+          ];
         };
       }
       // lib.optionalAttrs isDarwin {
