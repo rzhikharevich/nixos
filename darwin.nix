@@ -84,16 +84,16 @@
     };
   };
 
-  #  services.virby = {
-  #    enable = true;
-  #    onDemand = {
-  #      enable = true;
-  #      ttl = 30;
-  #    };
-  #  };
+  services.virby = {
+    enable = true;
+    onDemand = {
+      enable = true;
+      ttl = 30;
+    };
+  };
 
-  nix.linux-builder.enable = true;
-  nix.linux-builder.package = pkgs.darwin.linux-builder-vz;
+#  nix.linux-builder.enable = true;
+#  nix.linux-builder.package = pkgs.darwin.linux-builder-vz;
 
   nix.gc = {
     automatic = true;
