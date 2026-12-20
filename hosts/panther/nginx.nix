@@ -2,11 +2,26 @@
 
 let
   tailscaleAddress = "100.83.29.93";
+  wgMinasAddress = "10.99.0.2";
   grafana = config.services.grafana.settings.server;
   miniflux = config.services.miniflux.config;
   minifluxHost = lib.removePrefix "https://" miniflux.BASE_URL;
   jellyfinHost = "jf.unholy.systems";
+  jellyfinRelayHost = "pjf.unholy.systems";
   qbittorrentHost = "t.unholy.systems";
+
+  mkJellyfinVhost = listenAddress: {
+    listenAddresses = [ listenAddress ];
+    enableACME = true;
+    forceSSL = true;
+    # Jellyfin can include API keys in request URLs.
+    extraConfig = "access_log off;";
+    locations."/" = {
+      proxyPass = "http://127.0.0.1:8096";
+      proxyWebsockets = true;
+      extraConfig = "proxy_buffering off;";
+    };
+  };
 in
 
 {
@@ -57,6 +72,12 @@ in
       };
       ${jellyfinHost} = {
         domain = jellyfinHost;
+        dnsProvider = "porkbun";
+        environmentFile = config.sops.secrets.porkbun-env.path;
+        webroot = null;
+      };
+      ${jellyfinRelayHost} = {
+        domain = jellyfinRelayHost;
         dnsProvider = "porkbun";
         environmentFile = config.sops.secrets.porkbun-env.path;
         webroot = null;
@@ -113,18 +134,8 @@ in
           proxyWebsockets = true;
         };
       };
-      ${jellyfinHost} = {
-        listenAddresses = [ tailscaleAddress ];
-        enableACME = true;
-        forceSSL = true;
-        # Jellyfin can include API keys in request URLs.
-        extraConfig = "access_log off;";
-        locations."/" = {
-          proxyPass = "http://127.0.0.1:8096";
-          proxyWebsockets = true;
-          extraConfig = "proxy_buffering off;";
-        };
-      };
+      ${jellyfinHost} = mkJellyfinVhost tailscaleAddress;
+      ${jellyfinRelayHost} = mkJellyfinVhost wgMinasAddress;
       ${grafana.domain} = {
         listenAddresses = [ tailscaleAddress ];
         enableACME = true;
