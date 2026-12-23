@@ -30,6 +30,7 @@ builtins.filter (pkg: pkg != null) (
   [
     age
     antigravity-cli
+    bat
     (darwinOnly blueutil)
     (darwinOnly lgtv-remote)
     (withAppleSdkLibraries clang)
